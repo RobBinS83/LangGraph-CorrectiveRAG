@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 from langchain_core.runnables import RunnableSequence
 from langchain_openai import ChatOpenAI
 
-llm = ChatOpenAI(temperature=0)
+llm = ChatOpenAI(model="gpt-5.4-mini", temperature=0)
 
 
 class GradeHallucinations(BaseModel):

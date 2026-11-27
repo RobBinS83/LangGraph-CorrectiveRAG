@@ -13,7 +13,7 @@ class RouteQuery(BaseModel):
         description="Given a user question, choose to route it to web_search or vector_store"
     )
 
-llm = ChatOpenAI(temperature=0)
+llm = ChatOpenAI(model="gpt-5.4-mini", temperature=0)
 structured_llm_router = llm.with_structured_output(RouteQuery)
 
 system = """

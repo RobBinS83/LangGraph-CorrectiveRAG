@@ -6,7 +6,7 @@ from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate
 
 
-llm = ChatOpenAI(temperature=0)
+llm = ChatOpenAI(model="gpt-5.4-mini", temperature=0)
 
 prompt = ChatPromptTemplate.from_messages(
     [

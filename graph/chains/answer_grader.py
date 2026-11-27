@@ -8,7 +8,7 @@ class GradeAnswer(BaseModel):
         description="Answer addresses the question, 'yes' or 'no' "
     )
 
-llm = ChatOpenAI(temperature=0)
+llm = ChatOpenAI(model="gpt-5.4-mini", temperature=0)
 structured_llm_grader = llm.with_structured_output(GradeAnswer)
 
 system = """
