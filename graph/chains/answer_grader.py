@@ -1,8 +1,8 @@
-from typing import Literal
+from typing import Literal, cast
 
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
-from langchain_core.runnables import RunnableSequence
+from langchain_core.runnables import Runnable
 from langchain_openai import ChatOpenAI
 
 class GradeAnswer(BaseModel):
@@ -25,4 +25,4 @@ answer_prompt = ChatPromptTemplate.from_messages(
     ]
 )
 
-answer_grader: RunnableSequence = answer_prompt | structured_llm_grader
+answer_grader = cast(Runnable[dict, GradeAnswer], answer_prompt | structured_llm_grader)
