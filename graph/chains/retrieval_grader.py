@@ -1,3 +1,5 @@
+from typing import Literal
+
 from langchain_core.prompts import ChatPromptTemplate 
 from pydantic import BaseModel, Field
 from langchain_openai import ChatOpenAI
@@ -7,7 +9,7 @@ llm = ChatOpenAI(model="gpt-5.4-mini", temperature=0)
 class GradeDocuments(BaseModel):
     """Binary score for relevance check on retrieved documents"""
 
-    binary_score: str = Field(
+    binary_score: Literal["yes", "no"] = Field(
         description="Documents are relevant to the question, 'yes' or 'no' "
     )
 

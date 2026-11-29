@@ -1,3 +1,5 @@
+from typing import Literal
+
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 from langchain_core.runnables import RunnableSequence
@@ -11,7 +13,7 @@ class GradeHallucinations(BaseModel):
     Binary score for hallucination present in generation answer.
     """
 
-    binary_score: str = Field(
+    binary_score: Literal["yes", "no"] = Field(
         description="Answer is grounded in the facts, 'yes' or 'no' "
     )
 
